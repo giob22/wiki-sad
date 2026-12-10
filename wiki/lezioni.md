@@ -327,23 +327,25 @@ Ordine consigliato: quello delle slide. Gli stili orientati ai servizi (SOA, mic
 
 Ordine consigliato: quello delle slide.
 
-## Lezione 10 — Architetture orientate ai servizi e a microservizi (parte 1)
-**PDF:** [[07— Service-Oriented and Microservice Architectures-1 part.pdf]] (47 pagine, pagina del PDF = slide). Il titolo del file dice «1 part»: è la prima parte.
+## Lezione 10 — Architetture orientate ai servizi e a microservizi
+
+**PDF:** [[07-Service-Oriented and Microservice Architectures-final.pdf]] (84 pagine, pagina del PDF = slide).
 **Riepilogo della lezione:** [[service-oriented-and-microservice-architectures]]
 
 ### Percorso di lettura (ordine delle slide)
 
-1. [[servizi-e-soa]] — pp. 2–17: prospettiva storica, servizio e contratto, principi, stato e autonomia, SOA, FTGO, SOA vs microservizi, wrapper legacy, scenario di interoperabilità.
-2. [[contratti-e-api-di-servizio]] — pp. 18–19, 22–33: comandi, query, eventi; API HTTP e sua specifica; `POST /orders`; metodi e codici HTTP; REST; SOAP e WSDL; OpenAPI; evoluzione del contratto.
-3. [[comunicazione-sincrona-e-asincrona]] — pp. 20–21: sincrona (timeout, propagazione dei guasti) e asincrona (buffering, accettazione vs completamento).
-4. [[intermediari-di-servizio]] — pp. 34–42: responsabilità, broker forwarding e handle, service discovery, API gateway, ESB, costi.
-5. [[orchestrazione-e-coreografia]] — pp. 43–47: coordinatore o eventi; shopping online; rifiuto dell'ordine in FTGO.
-6. [[microservices]] — pp. 6, 15 (e Lez. 0–1): microservizi in relazione alla SOA.
-
-Ordine consigliato: quello delle slide.
-
+1. [[servizi-e-soa]] — pp. 1–17: storia, servizio e contratto, SOA, FTGO, wrapper legacy, scenario di interoperabilità.
+2. [[contratti-e-api-di-servizio]] — pp. 18–19, 23–33: comandi, query, eventi, API HTTP, REST, SOAP/WSDL, OpenAPI ed evoluzione.
+3. [[comunicazione-sincrona-e-asincrona]] — pp. 20–22: timeout, buffering, accettazione e completamento, invio di un report PICUS.
+4. [[intermediari-di-servizio]] — pp. 34–42: broker forwarding e handle, discovery, gateway, ESB e costi.
+5. [[orchestrazione-e-coreografia]] — pp. 43–47: coordinatore o eventi, shopping online e rifiuto dell'ordine in FTGO.
+6. [[microservices]] — pp. 48–71: monolite modulare, architettura esagonale, proprietà dei dati, confini, scala e deployment indipendente. Il confronto con la SOA è introdotto alle pp. 6 e 15.
+7. [[saga]] — pp. 72–82: ACID, 2PC, guasti parziali, compensazioni, coordinamento, osservabilità e test.
+8. [[progettare-un-microservizio-picus]] — pp. 83–84: esercizio di progettazione ed estrazione dal monolite.
 
 _Aggiornato: 2026-10-10 — aggiunta Lezione 6 (04_Agile_01_bis.pdf)_
 _Aggiornato: 2026-10-22 — aggiunta Lezione 7 (04_Agile_02.pdf)_
 _Aggiornato: 2026-11-24 — aggiunta Lezione 8 (05_Architectural_Styles_Complete.pdf)_
 _Aggiornato: 2026-11-24 — aggiunte Lezioni 9 e 10_
+
+_Aggiornato: 2026-12-10 — completata la Lezione 10_

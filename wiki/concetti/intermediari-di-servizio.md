@@ -2,7 +2,7 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["servizi-e-soa", "contratti-e-api-di-servizio"]
-fonti_pdf: ["07— Service-Oriented and Microservice Architectures-1 part.pdf#page=35"]
+fonti_pdf: ["07-Service-Oriented and Microservice Architectures-final.pdf#page=35"]
 termine_inglese: "intermediaries: broker, service discovery, API gateway, ESB"
 ---
 
@@ -10,13 +10,13 @@ termine_inglese: "intermediaries: broker, service discovery, API gateway, ESB"
 
 ## Definizione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=35]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=35]]
 
 Un **intermediario** si interpone tra client e servizi con alcune responsabilità, che possono stare in componenti diversi: **routing** (dove vanno richieste e messaggi), **trasformazione** (adattare rappresentazione o formato), **gateway** (applicare politiche di accesso e traffico), **discovery** (risolvere gli endpoint disponibili).
 
 ## Spiegazione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=36]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=42]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=36]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=42]]
 
 | Schema | Come funziona | Pro / contro (dalla slide) | Pagina |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Un **intermediario** si interpone tra client e servizi con alcune responsabilit�
 ![[lez10-soa-p36-broker-forwarding.png]]
 ![[lez10-soa-p37-broker-handle.png]]
 ![[lez10-soa-p38-service-discovery.png]]
-*I tre schemi ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=36]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=38]]): forwarding (serviceRequest → forwardedRequest → serviceReply → forwardedReply, tutto passa dal broker); handle (il broker risponde con un serviceHandle e il requester chiama direttamente il servizio); discovery (queryServices → serviceList → select aService → service handle → serviceRequestWithHandle → serviceReply).*
+*I tre schemi ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=36]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=38]]): forwarding (serviceRequest → forwardedRequest → serviceReply → forwardedReply, tutto passa dal broker); handle (il broker risponde con un serviceHandle e il requester chiama direttamente il servizio); discovery (queryServices → serviceList → select aService → service handle → serviceRequestWithHandle → serviceReply).*
 
 **API gateway (p. 39):** punto d'ingresso per le API di servizi selezionati; **autenticazione, rate limit, logging, routing**; può **aggregare risposte**; i servizi mantengono regole di business e dati.
 
@@ -55,6 +55,8 @@ Si **sovrappongono** (instradare, proteggere, trasformare) e **possono coesister
 
 ## Fonti
 
-- [[service-oriented-and-microservice-architectures]]; [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=34]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=42]]
+- [[service-oriented-and-microservice-architectures]]; [[07-Service-Oriented and Microservice Architectures-final.pdf#page=34]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=42]]
 
 _Aggiornato: 2026-11-24 — ingest 07— Service-Oriented and Microservice Architectures-1 part.pdf_
+
+_Aggiornato: 2026-12-10 — integrazione delle slide definitive della Lezione 10_

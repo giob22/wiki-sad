@@ -6,72 +6,47 @@ famiglia: "service-oriented"
 
 # Microservices (microservizi)
 
-> Pagina iniziata con i cenni della lezione 0 e 1; lo stile è inquadrato nella Lezione 10 rispetto alla SOA (programma: *Service Oriented Style (SOA), Microservices Style*, [[00_IntroduzioneAlCorso_SAD.pdf#page=16]]; testo: Richardson, *Microservices Patterns*, [[00_IntroduzioneAlCorso_SAD.pdf#page=35]]). La parte dedicata ai microservizi in senso stretto non è ancora tra le fonti.
+## Contesto e soluzione
 
-## Contesto e problema
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=6]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=15]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=48]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=59]]
 
-> 📄 Fonte: [[01-IntroductionOnSoftwareArchitecture.pdf#page=3]], [[01-IntroductionOnSoftwareArchitecture.pdf#page=35]]
+Un'architettura a microservizi scompone un'applicazione in servizi **rilasciabili indipendentemente**. Ogni servizio realizza capacità di business coese ed espone contratti API o di messaggistica. La dimensione dipende dal dominio e dalle responsabilità dei team. La [[servizi-e-soa|SOA]] enfatizza l'integrazione di capacità tramite contratti. Nei microservizi assumono particolare importanza il confine di business, il rilascio indipendente e il controllo decentralizzato dei dati. Entrambi possono usare orchestrazione, coreografia e protocolli diversi.
 
-Costruire un sistema fatto di parti che si possano **sviluppare**, **rilasciare**, **scalare** e che possano **guastarsi** in modo **indipendente**.
+![[lez10-soa-p59-ftgo-microservizi.png]]
+*I client di FTGO entrano attraverso un gateway. Orders, Restaurant, Kitchen e Delivery espongono API e possiedono i dati di propria competenza. Gli scambi fra servizi attraversano confini di rilascio e di guasto.*
 
-## Soluzione
+Un **monolite modulare** raggruppa le capacità in moduli con interfacce esplicite, ciascuno eventualmente proprietario delle proprie tabelle. L'unico deployment permette di cambiare insieme moduli e schema e semplifica l'esecuzione locale. Dipendenze crescenti, build lunghe e un unico processo di rilascio possono rallentare i team. Sia il monolite sia i servizi possono usare **Ports and Adapters**. Gli adattatori in ingresso invocano i casi d'uso attraverso le porte. Il nucleo dichiara i contratti di cui ha bisogno in uscita, che gli adattatori implementano con tecnologie reali o sostituti per i test.
 
-> 📄 Fonte: [[01-IntroductionOnSoftwareArchitecture.pdf#page=3]], [[01-IntroductionOnSoftwareArchitecture.pdf#page=35]]
+## Confini e proprietà dei dati
 
-- Ogni microservizio ha il proprio **bounded context** e può scalare, essere rilasciato e guastarsi indipendentemente ([[01-IntroductionOnSoftwareArchitecture.pdf#page=3]]).
-- Nella **struttura a servizi** le unità sono **servizi** che interoperano tramite **scambio di messaggi**; la struttura aiuta a costruire sistemi di componenti **sviluppabili indipendentemente** ([[01-IntroductionOnSoftwareArchitecture.pdf#page=35]]).
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=62]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=69]]
 
-## Diagramma
+- **Confini:** un team è responsabile di una capacità riconoscibile. Funzioni che cambiano insieme, comunicano spesso o condividono invarianti stringenti sono candidate a stare nello stesso servizio.
+- **Dati:** il servizio decide schema, accesso e aggiornamenti. Può usare un database dedicato per maggiore isolamento o uno schema privato con permessi in un database condiviso. In questo secondo caso si gestisce meno infrastruttura e alcuni guasti possono coinvolgere più servizi.
+- **Modelli:** Orders ha bisogno degli articoli e dei prezzi, Delivery degli indirizzi e delle istruzioni. Il dominio comune può essere rappresentato in modi diversi.
+- **Interazioni:** per visualizzare ordini, pagamenti e consegne si compongono risposte o modelli di lettura. Per aggiornamenti soggetti a una regola comune si coordinano transazioni locali, per esempio con una [[saga]].
+- **Librerie condivise:** riducono la duplicazione per esigenze come logging e autenticazione. Ogni servizio deve poter adottare le nuove versioni autonomamente. Condividere modelli di dominio può obbligare all'evoluzione congiunta.
+- **Rilascio:** una pipeline può pubblicare il solo servizio modificato se API e messaggi restano compatibili. Una modifica trasversale richiede accordi sui contratti e sull'ordine degli aggiornamenti.
 
-![[lez01-intro-p35-service-structure.png]]
-*Figura di [[01-IntroductionOnSoftwareArchitecture.pdf#page=35]] (la stessa immagine è la «Microservices Architecture» di [[00_IntroduzioneAlCorso_SAD.pdf#page=7]]): client diversi → **API Gateway** → servizi, ciascuno con i propri moduli e il **proprio database**; comunicazione per *remote invocation* e *asynchronous communication*; servizi infrastrutturali comuni (message broker, monitoring, configuration service, service discovery).*
+## Attributi di qualità e scelta
 
-🧩 Il database per servizio è ciò che rende possibile l'indipendenza: nessun servizio legge le tabelle di un altro, quindi ognuno può cambiare il proprio schema e scalare da solo.
+> 📄 Fonte: [[01-IntroductionOnSoftwareArchitecture.pdf#page=3]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=60]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=61]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=69]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=71]]
 
-## Attributi di qualità
-
-| Attributo | Effetto | Fonte |
+| Aspetto | Beneficio possibile | Costo o condizione |
 |---|---|---|
-| Agilità | + | [[00_IntroduzioneAlCorso_SAD.pdf#page=10]], [[01-IntroductionOnSoftwareArchitecture.pdf#page=3]] |
-| Evolvibilità | + | [[00_IntroduzioneAlCorso_SAD.pdf#page=10]] |
-| Scalabilità | + | [[00_IntroduzioneAlCorso_SAD.pdf#page=10]] |
-| Resilienza | + | [[00_IntroduzioneAlCorso_SAD.pdf#page=10]], [[01-IntroductionOnSoftwareArchitecture.pdf#page=3]] |
+| Modificabilità e rilascio | Sviluppo, test e rilasci autonomi | Contratti compatibili, test automatici e responsabilità operative |
+| Scalabilità | Si replica la capacità sotto carico | Database contesi e dipendenze sincrone lente possono limitare il beneficio |
+| Disponibilità | Confini di guasto più circoscritti | Chiamate remote, intermediari condivisi e catene sincrone possono propagare i guasti |
+| Consistenza | Controllo dello schema da parte del proprietario | Letture e aggiornamenti tra servizi richiedono coordinamento esplicito |
+| Gestione operativa | Pipeline e diagnostica per servizio | Monitoraggio, tracing distribuito e recupero per operazioni trasversali |
 
-Penalizzati: le fonti (Lez. 10, parte 1) non li elencano ancora; la slide di p. 6 e p. 42 segnalano però il costo di più confini di servizio: interazioni frequenti e bassa latenza favoriscono il tenere insieme le responsabilità, e un intermediario condiviso (gateway, ESB) aggiunge dipendenza e complessità operativa ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=6]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=42]]).
-
-## Quando usarlo / quando no
-
-Quando i confini coesi e il deployment indipendente contano più della latenza e della semplicità operativa (Lez. 10, p. 6); da completare con la parte sui microservizi in senso stretto, non ancora tra le fonti.
-
-## Varianti ed esempi
-
-- È uno degli stili suggeriti per il [[progetto-di-corso]] ([[00_IntroduzioneAlCorso_SAD.pdf#page=25]]); la prima iterazione del progetto prevede la definizione dei *bounded context* ([[00_IntroduzioneAlCorso_SAD.pdf#page=24]]).
-- È citato come pattern che comprende più tattiche ([[01-IntroductionOnSoftwareArchitecture-2 parte.pdf#page=21]]).
-
-- Nella figura dell'evoluzione dei tier ([[3-Architectural Patterns-complete.pdf#page=27]]) i microservizi corrispondono alla riga «N services»: deployment indipendente, servizi con logica e dati propri, collegati da API o messaggi → [[architetture-multi-tier]].
-
-## Microservizi e SOA (Lez. 10)
-
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=6]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=15]]
-
-- I microservizi **mantengono l'idea** della SOA — capacità di business esposte con contratti espliciti, dettagli nascosti — e ne cambiano l'enfasi: **confini di business coesi, deployment indipendente, proprietà decentralizzata dei dati** (articolo di Lewis e Fowler, 2014).
-- La SOA enfatizza l'esposizione e l'integrazione di capacità; i microservizi enfatizzano confini coesi e deployment indipendente. Entrambi possono usare orchestrazione, coreografia e protocolli diversi: **SOAP, REST o un ESB da soli non bastano a distinguerli**.
-- **Scelta dei confini:** un sistema può combinare un progetto interno a strati o modulare con integrazione basata su servizi; il deployment indipendente favorisce la separazione, le interazioni frequenti e la bassa latenza favoriscono il tenere insieme responsabilità correlate.
-- Ingredienti che li realizzano: [[contratti-e-api-di-servizio]], [[comunicazione-sincrona-e-asincrona]], [[intermediari-di-servizio]] (API gateway, discovery, message broker), [[orchestrazione-e-coreografia]]. Esempio guida: Food To Go (FTGO), da Richardson, *Microservices Patterns*.
-
-> ⚖️ Trade-off: la slide di p. 7 chiede di dichiarare, per ogni scelta di confine, scenario di qualità, tattica, costo ed evidenze ([[servizi-e-soa]]).
+Per valutare l'estrazione di Orders, FTGO confronta la replica del monolite modulare con la replica indipendente di Orders. Il confronto considera tempi di risposta, richieste al secondo, contesa, esigenze di rilascio e sforzo operativo. Un picco localizzato è lo stimolo. Il confine proposto deve consentire al servizio di controllare i dati e contenere i costi delle interazioni residue.
 
 ## Connessioni
 
-- [[strutture-componenti-e-connettori]] § Struttura a servizi.
-- [[servizi-e-soa]]: servizio, contratto, SOA; [[event-based]] e [[publish-subscribe]]: la coreografia di eventi.
-- [[pattern-architetturali]].
-- [[architettura-software]] (esempio nel ruolo dell'architettura).
+- [[strutture-componenti-e-connettori]] e [[architetture-multi-tier]] per le viste e le unità di deployment.
+- [[contratti-e-api-di-servizio]], [[intermediari-di-servizio]] e [[orchestrazione-e-coreografia]] per le interazioni.
+- [[progetto-di-corso]] per il ruolo dei bounded context e dei microservizi ([[00_IntroduzioneAlCorso_SAD.pdf#page=24]], [[00_IntroduzioneAlCorso_SAD.pdf#page=25]]).
+- [[progettare-un-microservizio-picus]] e [[service-oriented-and-microservice-architectures]] per esercizio e riepilogo.
 
-## Fonti
-
-- [[introduzione-architettura-software]], [[presentazione-corso]], [[service-oriented-and-microservice-architectures]]
-
-_Aggiornato: 2026-09-26 — ingest lezione 0 e lezione 1_
-_Aggiornato: 2026-10-01 — ingest 3-Architectural Patterns-complete.pdf_
-_Aggiornato: 2026-11-24 — ingest 07— Service-Oriented and Microservice Architectures-1 part.pdf (Lez. 10)_
+_Aggiornato: 2026-12-10 — integrazione delle slide definitive della Lezione 10_

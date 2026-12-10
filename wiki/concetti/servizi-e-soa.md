@@ -2,7 +2,7 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["stili-architetturali", "attributi-di-qualita"]
-fonti_pdf: ["07— Service-Oriented and Microservice Architectures-1 part.pdf#page=8"]
+fonti_pdf: ["07-Service-Oriented and Microservice Architectures-final.pdf#page=8"]
 termine_inglese: "service, service-oriented architecture (SOA)"
 ---
 
@@ -10,13 +10,13 @@ termine_inglese: "service, service-oriented architecture (SOA)"
 
 ## Definizione
 
-> 🔑 Definizione chiave — 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=9]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=13]]
+> 🔑 Definizione chiave — 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=9]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=13]]
 
 Un **servizio** è un componente software **autonomo** che offre capacità utili, di business o tecniche; la sua interfaccia pubblica definisce come i client le richiedono; può girare separatamente e interagisce tramite **contratti espliciti**, nascondendo i dettagli di implementazione. La **SOA** organizza capacità distribuite come servizi con contratti espliciti: i *provider* le espongono, i *consumer* le usano, la *discovery* aiuta a trovarle; SOAP, REST e un ESB sono scelte di implementazione, non la definizione.
 
 ## Spiegazione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=3]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=7]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=10]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=12]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=3]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=7]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=10]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=12]]
 
 **Prospettiva storica (pp. 2–7).**
 
@@ -37,24 +37,25 @@ Gli approcci si sovrappongono e coesistono. Il **problema dell'integrazione** (p
 
 ## Esempi espansi
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=14]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=17]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=14]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=17]]
 
 **FTGO (Food To Go)** è l'esempio ricorrente (p. 14): i consumatori ordinano da sito o app; i ristoranti mantengono menu e gestiscono gli ordini; i corrieri ritirano e consegnano; FTGO coordina e integra provider di pagamento, messaggistica ed e-mail.
 
 **Wrapper per sistemi legacy (p. 16).** Un wrapper espone funzionalità esistenti con un'interfaccia di servizio: i client usano un contratto stabile e l'implementazione legacy resta dietro; permette integrazione o modernizzazione graduali; richiede comunque gestione degli errori, sicurezza e monitoraggio. Riferimento: Canfora, Fasolino, Frattolillo, Tramontana, *J. Systems and Software* 81 (2008).
 
 ![[lez10-soa-p16-wrapper-legacy.png]]
-*Una richiesta di web service entra in un Application Server, dove un Wrapper racchiude il sistema Legacy; la risposta torna come messaggio di web service ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=16]]).*
+*Una richiesta di web service entra in un Application Server, dove un Wrapper racchiude il sistema Legacy; la risposta torna come messaggio di web service ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=16]]).*
 
 **Scenario di interoperabilità (p. 17).**
 
 | Parte | Valore (illustrativo, dalla slide) |
 |---|---|
 | Stimolo | FTGO cambia provider di pagamento durante la manutenzione |
-| Risposta | sostituire l'adapter del provider mantenendo il contratto verso l'applicazione |
-| Misura | nessuna modifica alle regole degli ordini né alle applicazioni client |
+| Risposta | aggiornare l'adattatore in Payments preservando l'API pubblica e i contratti dei messaggi |
+| Misura | nessuna modifica al modulo Orders o alle applicazioni client |
 | Tattiche | incapsulamento, intermediario |
-| Sorgente/ambiente/artefatto | non esplicitati dalla slide (la fonte dà stimolo, risposta e misura) |
+| Ambiente e artefatto | manutenzione di FTGO, integrazione esterna di Payments |
+| Sorgente dello stimolo | la slide indica il cambio di fornitore senza specificare chi lo richiede |
 
 La slide aggiunge: validare anche la **semantica degli errori**, non solo i formati dei dati.
 
@@ -72,6 +73,8 @@ La slide aggiunge: validare anche la **semantica degli errori**, non solo i form
 
 ## Fonti
 
-- [[service-oriented-and-microservice-architectures]]; [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=2]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=17]]
+- [[service-oriented-and-microservice-architectures]]; [[07-Service-Oriented and Microservice Architectures-final.pdf#page=2]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=17]]
 
 _Aggiornato: 2026-11-24 — ingest 07— Service-Oriented and Microservice Architectures-1 part.pdf_
+
+_Aggiornato: 2026-12-10 — integrazione delle slide definitive della Lezione 10_

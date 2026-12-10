@@ -131,8 +131,8 @@ Gli argomenti seguono il **programma ufficiale** del corso → [[Programma Sylla
 - [ ] studiato
 - [ ] consolidato
 
-**D4. Pattern per architetture a microservizi** — cenni nelle Lez. 0–1 alla pagina [[microservices]]
-- [ ] da fare
+**D4. Pattern per architetture a microservizi** — Lez. 10 → [[saga]], [[microservices]]
+- [x] da fare
 - [ ] studiato
 - [ ] consolidato
 
@@ -188,8 +188,8 @@ Gli argomenti seguono il **programma ufficiale** del corso → [[Programma Sylla
 - [ ] studiato
 - [ ] consolidato
 
-**E11. Stile a microservizi** — cenni nelle Lez. 0–1; nella Lez. 10 solo il confronto con la SOA (la parte sui microservizi in senso stretto non è ancora tra le fonti) → [[microservices]]
-- [ ] da fare
+**E11. Stile a microservizi** — Lez. 10 → [[microservices]]
+- [x] da fare
 - [ ] studiato
 - [ ] consolidato
 
@@ -359,7 +359,7 @@ Gli argomenti seguono il **programma ufficiale** del corso → [[Programma Sylla
 - [ ] studiato
 - [ ] consolidato
 
-**L2. Architetture a microservizi e cloud-native**
+**L2. Architetture a microservizi e cloud-native** — microservizi trattati nella Lez. 10 ([[microservices]]). Cloud-native da completare
 - [ ] da fare
 - [ ] studiato
 - [ ] consolidato
@@ -387,6 +387,16 @@ Gli argomenti seguono il **programma ufficiale** del corso → [[Programma Sylla
 ---
 
 ## Argomenti aggiunti durante il corso
+
+**Lez. 10. Consistenza e guasti nelle operazioni distribuite** — ACID, 2PC, compensazioni e recupero → [[saga]]
+- [x] da fare
+- [ ] studiato
+- [ ] consolidato
+
+**Lez. 10. Esercizio di estrazione dal monolite PICUS** → [[progettare-un-microservizio-picus]]
+- [x] da fare
+- [ ] studiato
+- [ ] consolidato
 
 **X1. Pattern Plug-in** *(aggiunto: Lez. 3 — pattern per la modificabilità, non presente nel programma)* → [[plug-in]]
 - [x] da fare

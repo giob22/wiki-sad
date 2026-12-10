@@ -96,5 +96,5 @@ concetti = ["entità/attribute-driven-design", "scenari-di-qualita"]
 
 [[lezioni]]
 n = 10
-breve = "Servizi e architetture orientate ai servizi (SOA) in confronto ai microservizi: contratti, comunicazione sincrona e asincrona, API HTTP, REST, SOAP/WSDL e OpenAPI, evoluzione dei contratti, intermediari (broker, discovery, API gateway, ESB), orchestrazione e coreografia; esempio FTGO."
-concetti = ["entità/microservices", "entità/publish-subscribe"]
+breve = "Servizi e SOA, contratti, API e comunicazione, intermediari, orchestrazione e coreografia. Monolite modulare, architettura esagonale e microservizi: confini, dati, scalabilità e rilascio. Transazioni locali, 2PC, guasti parziali, saga e recupero negli esempi FTGO e PICUS."
+concetti = ["servizi-e-soa", "comunicazione-sincrona-e-asincrona", "entità/microservices", "entità/saga", "entità/publish-subscribe"]

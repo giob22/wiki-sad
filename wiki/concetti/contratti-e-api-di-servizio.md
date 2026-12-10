@@ -2,7 +2,7 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["servizi-e-soa"]
-fonti_pdf: ["07— Service-Oriented and Microservice Architectures-1 part.pdf#page=18"]
+fonti_pdf: ["07-Service-Oriented and Microservice Architectures-final.pdf#page=18"]
 termine_inglese: "service contracts and APIs (command, query, event; REST; SOAP/WSDL; OpenAPI)"
 ---
 
@@ -10,13 +10,13 @@ termine_inglese: "service contracts and APIs (command, query, event; REST; SOAP/
 
 ## Definizione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=18]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=22]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=23]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=19]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=23]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=25]]
 
-Un'**API** definisce come i client software interagiscono con una capacità; un'**API HTTP** espone le interazioni tramite **URI, metodi, header e rappresentazioni**. La **specifica** dell'API è il contratto tra servizio e client: operazioni e significato, struttura di richieste e risposte, ingressi richiesti, errori, requisiti di autenticazione. Un contratto distingue **comandi** (richiedono un'azione: `createOrder`), **query** (recuperano informazioni: `findOrderById`) ed **eventi** (riportano un fatto: `OrderCreated`) ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=18]]).
+Un'**API** definisce come i client software interagiscono con una capacità; un'**API HTTP** espone le interazioni tramite **URI, metodi, header e rappresentazioni**. La **specifica** dell'API è il contratto tra servizio e client: operazioni e significato, struttura di richieste e risposte, ingressi richiesti, errori, requisiti di autenticazione. Un contratto distingue **comandi** (richiedono un'azione: `createOrder`), **query** (recuperano informazioni: `findOrderById`) ed **eventi** (riportano un fatto: `OrderCreated`) ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=19]]).
 
 ## Spiegazione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=19]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=19]]
 
 ![[lez10-soa-p19-comandi-query-eventi.png]]
 *Il client dell'Order Service invoca l'API di servizio, che definisce operazioni (comandi `createOrder()`, query `findOrderById()`); l'Order Service pubblica eventi (OrderCreated, OrderCancelled) quando i dati cambiano e i sottoscrittori li ricevono.*
@@ -56,7 +56,7 @@ I tre elementi hanno **direzioni diverse**: il client *chiama* comandi e query (
 | `service` / endpoint | dove si raggiunge il servizio | concreto |
 
 ![[lez10-soa-p30-struttura-wsdl.png]]
-*Documento WSDL commentato con le cinque sezioni: types, message, portType, binding, service ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=30]]).*
+*Documento WSDL commentato con le cinque sezioni: types, message, portType, binding, service ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=30]]).*
 
 **OpenAPI (pp. 31–32).** Descrive percorsi, operazioni, parametri, risposte di un'API HTTP; gli *schemi* definiscono la struttura delle rappresentazioni; YAML o JSON; gli strumenti generano documentazione e codice client/scheletri server. Esempio 📄:
 
@@ -98,6 +98,8 @@ Il contratto è ciò che permette l'**accoppiamento debole** ([[servizi-e-soa]])
 
 ## Fonti
 
-- [[service-oriented-and-microservice-architectures]]; [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=18]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=33]]
+- [[service-oriented-and-microservice-architectures]]; [[07-Service-Oriented and Microservice Architectures-final.pdf#page=18]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=33]]
 
 _Aggiornato: 2026-11-24 — ingest 07— Service-Oriented and Microservice Architectures-1 part.pdf_
+
+_Aggiornato: 2026-12-10 — integrazione delle slide definitive della Lezione 10_

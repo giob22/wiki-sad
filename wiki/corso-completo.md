@@ -17,7 +17,7 @@ Testo unico di studio del corso (LM Ingegneria Informatica, UNINA, DIETI, prof.s
 | 7 | [[#Lezione 7 — Agile Project Management (Parte 2): il framework Scrum\|Agile Project Management (Parte 2): il framework Scrum]] | 04_Agile_02.pdf |
 | 8 | [[#Lezione 8 — Stili architetturali\|Stili architetturali]] | 05_Architectural_Styles_Complete.pdf |
 | 9 | [[#Lezione 9 — Il processo di progettazione architetturale: ASR e il metodo ADD\|Il processo di progettazione architetturale: ASR e il metodo ADD]] | 06-ADD-Designing a Software Architecture.pdf |
-| 10 | [[#Lezione 10 — Architetture orientate ai servizi e a microservizi (parte 1)\|Architetture orientate ai servizi e a microservizi (parte 1)]] | 07— Service-Oriented and Microservice Architectures-1 part.pdf |
+| 10 | [[#Lezione 10 — Architetture orientate ai servizi e a microservizi\|Architetture orientate ai servizi e a microservizi]] | 07-Service-Oriented and Microservice Architectures-final.pdf |
 
 ## Lezione 1 — Introduzione all'architettura software
 
@@ -3458,21 +3458,23 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
 
 *Approfondimenti nel wiki: [[attribute-driven-design]], [[requisiti-architetturalmente-significativi]], [[scenari-di-qualita]], [[buone-pratiche-architetturali]], [[strutture-e-viste]]*
 
-## Lezione 10 — Architetture orientate ai servizi e a microservizi (parte 1)
+## Lezione 10 — Architetture orientate ai servizi e a microservizi
 
-*Fonte: 07— Service-Oriented and Microservice Architectures-1 part.pdf (47 pagine, «Service-Oriented and Microservice Architectures», prof.ssa Anna Rita Fasolino: servizi, contratti e trade-off di qualità).*
+*Fonte: 07-Service-Oriented and Microservice Architectures-final.pdf (pp. 1–82 di 84, «Service-Oriented and Microservice Architectures», prof.ssa Anna Rita Fasolino: servizi, contratti e trade-off di qualità).*
 
-**Come è organizzata la lezione.**
+### Struttura della lezione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=1|p. 1]]
 
-- Dopo una breve storia (da dove nascono SOA e microservizi), la lezione ha tre parti:
+- Dopo una breve storia (da dove nascono SOA e microservizi), la lezione ha cinque parti:
   1. **servizi e SOA**: che cos'è un servizio, che cos'è un contratto, come si integrano i sistemi esistenti;
   2. **comunicazione e contratti**: come i servizi si parlano (comandi, query, eventi; sincrono e asincrono) e come si descrive un'API (HTTP, REST, SOAP, OpenAPI);
-  3. **intermediari e coordinamento**: broker, discovery, API gateway, ESB, orchestrazione e coreografia.
-- L'esempio ricorrente è **FTGO** (*Food To Go*), un'applicazione di consegna di cibo a domicilio, presentata nella parte 1.
+  3. **intermediari e coordinamento**: broker, discovery, API gateway, ESB, orchestrazione e coreografia;
+  4. **decomposizione e deployment**: monolite, architettura esagonale e microservizi;
+  5. **consistenza e guasti**: transazioni locali, commit distribuito, saga e recupero.
+- L'esempio ricorrente è **FTGO** (*Food To Go*), un'applicazione di consegna di cibo a domicilio.
 
-### Prospettiva storica · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=2|p. 2]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=7|7]]
+### Prospettiva storica · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=2|p. 2]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=7|7]]
 
-#### Dalle applicazioni centralizzate ai microservizi · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=2|p. 2]]
+#### Dalle applicazioni centralizzate ai microservizi · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=2|p. 2]]
 
 | Periodo | Come si organizzavano i sistemi |
 |---|---|
@@ -3484,7 +3486,7 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
 - Questi approcci non si sono sostituiti a vicenda: si sovrappongono e continuano a convivere.
 - 🧩 Una «capacità di business» è una funzione che ha senso per l'azienda, ad esempio «gestire gli ordini» o «gestire i pagamenti».
 
-#### Client–server e multi-tier · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=3|p. 3]]
+#### Client–server e multi-tier · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=3|p. 3]]
 
 - **Client–server**: i client chiedono funzioni o dati a un server. La struttura separa chi chiede da chi fornisce.
 - **Multi-tier**: presentazione, elaborazione applicativa e gestione dei dati possono girare su livelli (*tier*) separati.
@@ -3493,7 +3495,7 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
   - essere state sviluppate separatamente, da gruppi diversi.
 - **La domanda che ne nasce**: come possono questi sistemi, sviluppati in modo indipendente, condividere le loro capacità di business **senza mostrare il proprio funzionamento interno**?
 
-#### Oggetti distribuiti e componenti · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=4|p. 4]]
+#### Oggetti distribuiti e componenti · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=4|p. 4]]
 
 - Negli anni '90 il middleware **CORBA**, **DCOM** e **Java RMI** permetteva di chiamare oggetti o componenti che stavano su altre macchine.
 - Le interfacce erano esplicite, e il middleware si occupava dei dettagli:
@@ -3506,7 +3508,7 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
 - **Un confine più ampio**: l'orientamento ai servizi ha spostato l'attenzione sulle **capacità di business** e su **contratti di interazione espliciti**, che attraversano i confini tra applicazioni e tra organizzazioni proprietarie diverse.
   - 🧩 Non si espone più un singolo oggetto, ma un'intera funzione aziendale (ad es. «crea ordine»).
 
-#### Perché la SOA si è affermata · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=5|p. 5]]
+#### Perché la SOA si è affermata · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=5|p. 5]]
 
 - **Integrazione aziendale**: le organizzazioni dovevano collegare applicazioni esistenti e nuove, anche di proprietari diversi.
 - **Contratti di servizio**: le capacità si potevano offrire tramite interfacce e messaggi concordati, mentre le implementazioni restavano nascoste (incapsulate).
@@ -3516,7 +3518,7 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
   - 2006: **SOA Reference Model** di OASIS.
 - **Un approccio più ampio di una tecnologia**: web service, wrapper ed ESB (spiegati più avanti) sono serviti a realizzare la SOA, ma la SOA in sé **non richiede nessuna tecnologia specifica**.
 
-#### SOA e microservizi nel tempo · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=6|p. 6]]
+#### SOA e microservizi nel tempo · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=6|p. 6]]
 
 - **Continuità con la SOA**: anche i microservizi espongono capacità di business tramite contratti espliciti, nascondendo i dettagli di implementazione.
 - **Ciò che cambia è l'enfasi**: i microservizi puntano su:
@@ -3530,7 +3532,7 @@ In ogni iterazione si prendono decisioni importanti per raggiungere l'obiettivo,
   - il bisogno di **rilasciare le parti in modo indipendente** spinge a separarle in servizi;
   - **interazioni frequenti** e requisiti di **bassa latenza** spingono invece a tenere insieme le responsabilità collegate (🧩 ogni chiamata tra servizi passa dalla rete e costa tempo).
 
-#### Decisioni guidate dalla qualità · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=7|p. 7]]
+#### Decisioni guidate dalla qualità · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=7|p. 7]]
 
 Il metodo con cui la lezione giustifica ogni scelta:
 
@@ -3539,11 +3541,11 @@ Il metodo con cui la lezione giustifica ogni scelta:
 3. **Scelta architetturale**: si definiscono confini, interazioni e proprietà dei dati.
 4. **Trade-off**: si dichiara il costo della scelta e le evidenze necessarie per giustificarla.
 
-### Parte 1 — Servizi e SOA · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=8|p. 8]]
+### Parte 1 — Servizi e SOA · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=8|p. 8]]
 
 - Argomenti: contratti di servizio e interoperabilità; riuso e integrazione di sistemi esistenti; l'esempio ricorrente FTGO.
 
-#### Che cos'è un servizio · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=9|p. 9]]
+#### Che cos'è un servizio · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=9|p. 9]]
 
 - Un **servizio** è un componente software **autonomo** che offre capacità utili, di business o tecniche.
 - La sua **interfaccia pubblica** definisce come i client possono richiedere quelle capacità.
@@ -3551,7 +3553,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
 - Il confine di un servizio deve **nascondere i dettagli di implementazione**.
 - 🧩 *Esempio.* Un servizio «Pagamenti» offre l'operazione «autorizza pagamento»; chi lo usa non sa se dentro c'è Java o Python, né come sono salvati i dati.
 
-#### Il contratto di servizio · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=10|p. 10]]
+#### Il contratto di servizio · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=10|p. 10]]
 
 - Il contratto specifica:
   - le **operazioni** o i **messaggi** che il servizio accetta;
@@ -3560,14 +3562,14 @@ Il metodo con cui la lezione giustifica ogni scelta:
   - eventuali **aspettative di qualità**: tempo di risposta, disponibilità, carico sostenibile.
 - Per usare un servizio basta conoscerne l'interfaccia: non serve conoscerne l'implementazione.
 
-#### Principi di progetto · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=11|p. 11]]
+#### Principi di progetto · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=11|p. 11]]
 
 - **Accoppiamento debole** (*loose coupling*): i client dipendono solo da un contratto limitato ed esplicito.
 - **Astrazione**: i dettagli di implementazione restano dietro l'interfaccia.
 - **Autonomia**: il servizio controlla da solo le proprie responsabilità e le proprie risorse.
 - **Componibilità e riuso**: i servizi possono essere combinati in applicazioni più grandi.
 
-#### Stato e autonomia · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=12|p. 12]]
+#### Stato e autonomia · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=12|p. 12]]
 
 - Un servizio può **possedere dati di business persistenti** (ad es. gli ordini) e allo stesso tempo offrire un'interazione **stateless**, cioè senza memoria delle richieste precedenti.
 - Una richiesta stateless porta con sé tutto il contesto necessario per elaborarla, comprese le informazioni di autenticazione.
@@ -3576,7 +3578,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
   - il **ripristino**: se quell'istanza cade, la sessione si perde.
 - L'**autonomia del servizio** richiede dipendenze controllate e una proprietà chiara (si sa chi possiede quali dati e responsabilità).
 
-#### Architettura orientata ai servizi (SOA) · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=13|p. 13]]
+#### Architettura orientata ai servizi (SOA) · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=13|p. 13]]
 
 - La **SOA** (*Service-Oriented Architecture*) organizza capacità distribuite come **servizi con contratti espliciti**.
 - **Interfacce standard** permettono la comunicazione tra tecnologie e organizzazioni diverse.
@@ -3586,14 +3588,14 @@ Il metodo con cui la lezione giustifica ogni scelta:
   - la **discovery** può aiutare a trovarle.
 - **SOAP**, **REST** e un **ESB** sono **scelte di implementazione** all'interno di questo approccio più ampio: non sono la SOA.
 
-#### Esempio: FTGO (Food To Go) · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=14|p. 14]]
+#### Esempio: FTGO (Food To Go) · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=14|p. 14]]
 
 - I **consumatori** ordinano cibo dal sito web o dall'app.
 - I **ristoranti** gestiscono i menu e gli ordini.
 - I **corrieri** ritirano e consegnano i pasti.
 - **FTGO** coordina tutte queste attività e si integra con fornitori esterni di pagamento, di messaggistica e di e-mail.
 
-#### SOA e microservizi a confronto · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=15|p. 15]]
+#### SOA e microservizi a confronto · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=15|p. 15]]
 
 | | SOA | Microservizi |
 |---|---|---|
@@ -3602,7 +3604,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
 - Entrambi possono usare orchestrazione, coreografia e protocolli di comunicazione diversi.
 - **La tecnologia da sola non basta a distinguerli**: usare SOAP, REST o un ESB non dice se un'architettura è SOA o a microservizi.
 
-#### Integrare sistemi legacy · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=16|p. 16]]
+#### Integrare sistemi legacy · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=16|p. 16]]
 
 - Un sistema **legacy** è un sistema esistente, spesso vecchio, che non si può buttare via.
 - Un **wrapper** («involucro») espone le funzionalità del sistema legacy attraverso un'interfaccia di servizio.
@@ -3614,23 +3616,23 @@ Il metodo con cui la lezione giustifica ogni scelta:
 ![[lez10-soa-p16-wrapper-legacy.png]]
 *Una richiesta di web service arriva a un Application Server, dove un Wrapper racchiude il sistema Legacy; il wrapper traduce la richiesta per il sistema legacy e restituisce la risposta come messaggio di web service.*
 
-#### Uno scenario di interoperabilità · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=17|p. 17]]
+#### Uno scenario di interoperabilità · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=17|p. 17]]
 
 | Parte dello scenario | Contenuto |
 |---|---|
 | Stimolo (esempio) | FTGO cambia fornitore di pagamento durante la manutenzione |
-| Risposta richiesta | si sostituisce l'adapter del fornitore, mantenendo invariato il contratto offerto all'applicazione |
-| Misura (esempio) | nessuna modifica alle regole degli ordini né alle applicazioni client |
+| Risposta richiesta | Payments aggiorna l'adattatore del fornitore mantenendo la sua API pubblica e i contratti dei messaggi |
+| Misura (esempio) | nessuna modifica al modulo Orders o alle applicazioni client |
 | Tattiche rilevanti | **incapsulamento** e uso di un **intermediario** |
 
 - 🧩 L'adapter è l'intermediario: traduce il contratto interno di FTGO nel protocollo del fornitore. Cambiando fornitore si cambia solo l'adapter.
 - Va verificata anche la **semantica degli errori** (🧩 ad es. che «carta rifiutata» abbia lo stesso significato con il nuovo fornitore), non solo il formato dei dati.
 
-### Parte 2 — Comunicazione e contratti · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=18|p. 18]]
+### Parte 2 — Comunicazione e contratti · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=18|p. 18]]
 
 - Argomenti: comandi, query ed eventi; interazioni sincrone e asincrone; API HTTP, SOAP e OpenAPI.
 
-#### Comandi, query ed eventi · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=19|p. 19]]
+#### Comandi, query ed eventi · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=19|p. 19]]
 
 | Tipo di messaggio | A cosa serve | Esempio |
 |---|---|---|
@@ -3643,7 +3645,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
 ![[lez10-soa-p19-comandi-query-eventi.png]]
 *L'Order Service ha un'API di servizio che definisce le operazioni: i comandi (createOrder()) e le query (findOrderById()). Il client dell'Order Service invoca queste operazioni. In più l'Order Service ha un «Order event publisher», che pubblica eventi quando i dati cambiano (OrderCreated, OrderCancelled); il client si sottoscrive a questi eventi.*
 
-#### Comunicazione sincrona · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=20|p. 20]]
+#### Comunicazione sincrona · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=20|p. 20]]
 
 - Il chiamante invia una richiesta e **aspetta la risposta**, entro un limite di tempo.
 - È facile da seguire quando serve subito una risposta.
@@ -3655,7 +3657,9 @@ Il metodo con cui la lezione giustifica ogni scelta:
   - il timeout non garantisce che il server abbia smesso di lavorare, né che l'operazione sia fallita.
   - 🧩 *Esempio.* Il pagamento va in timeout: il cliente è stato addebitato oppure no? Riprovare potrebbe addebitarlo due volte.
 
-#### Comunicazione asincrona · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=21|p. 21]]
+- Un identificativo stabile, uno stato persistente e tentativi **idempotenti** aiutano a risolvere l'incertezza. Prima di ripetere un'azione con esito esterno incerto, si verifica che cosa è successo.
+
+#### Comunicazione asincrona · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=21|p. 21]]
 
 - Un produttore invia un messaggio che verrà **elaborato più tardi**, attraverso una **coda** o un **broker**.
 - Il **buffering** (i messaggi restano in coda) assorbe picchi di carico temporanei o periodi in cui il consumer non è disponibile.
@@ -3665,18 +3669,15 @@ Il metodo con cui la lezione giustifica ogni scelta:
 - Il contratto deve anche dire come si segnalano o si gestiscono i fallimenti.
 - Ritardi di consegna, ordine dei messaggi ed elaborazione **duplicata** richiedono decisioni esplicite.
 
-#### Una API HTTP · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=22|p. 22]]
+#### PICUS: consegna asincrona di un report · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=22|p. 22]]
 
-- Un'**API** (*Application Programming Interface*) definisce come i client software interagiscono con una capacità.
-- Un'**API HTTP** espone le interazioni attraverso gli elementi del protocollo HTTP:
-  - **URI**: l'indirizzo della risorsa (ad es. `/orders/123`);
-  - **metodi**: l'azione (GET, POST, …);
-  - **header**: informazioni aggiuntive (ad es. le credenziali);
-  - **rappresentazioni**: i dati scambiati (ad es. un documento JSON).
-- I client restano indipendenti da come il servizio salva i dati e da come è fatto dentro.
-- L'API ha bisogno di un **contratto stabile** e di una **politica di controllo degli accessi**.
+1. PICUS pubblica una richiesta di consegna del report trimestrale con identificativo univoco, riferimento del report e destinatario.
+2. Il broker accetta il messaggio e lo accoda. PICUS può proseguire mentre l'invio è ancora da effettuare.
+3. Il servizio di consegna legge il messaggio, recupera il report e chiede al fornitore l'invio via email.
+4. Dopo l'elaborazione il servizio conferma la ricezione del messaggio e rende disponibile a PICUS l'esito via evento o API di stato.
+5. Le procedure di recupero possono ritentare l'elaborazione. Il servizio registra l'identificativo generato da PICUS per riconoscere doppioni. Con esito email incerto occorre l'idempotenza del fornitore oppure la verifica e riconciliazione dell'esito.
 
-#### Specifica di un'API · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=23|p. 23]]
+#### Specifica di un'API · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=23|p. 23]]
 
 - La **specifica di un'API** descrive il contratto tra il servizio e i suoi client:
   - quali operazioni esistono e che cosa significano;
@@ -3687,7 +3688,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
 - Con la specifica i client possono usare il servizio senza conoscerne l'implementazione.
 - **OpenAPI** è un formato standard, leggibile dalle macchine, per descrivere il contratto di un'API HTTP.
 
-#### Esempio: creare un ordine · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=24|p. 24]]
+#### Esempio: creare un ordine · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=24|p. 24]]
 
 - **Operazione**: `POST /orders` chiede di creare un ordine.
 - **Ingresso obbligatorio**:
@@ -3700,7 +3701,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
   - **403** se l'utente è autenticato ma non ha i permessi.
 - **Autenticazione**: la richiesta deve contenere un **Bearer token** (un gettone che prova l'identità di chi chiama).
 
-#### Risorse e metodi HTTP · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=25|p. 25]]
+#### Risorse e metodi HTTP · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=25|p. 25]]
 
 | Richiesta | Significato |
 |---|---|
@@ -3717,7 +3718,7 @@ Il metodo con cui la lezione giustifica ogni scelta:
 
 - 🧩 L'ordine 123, del ristorante 42, è in stato «in attesa».
 
-#### Risposte ed errori · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=26|p. 26]]
+#### Risposte ed errori · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=26|p. 26]]
 
 | Codice | Significato |
 |---|---|
@@ -3730,15 +3731,15 @@ Il metodo con cui la lezione giustifica ogni scelta:
 - 400 e 404 servono a distinguere una richiesta sbagliata da una risorsa mancante.
 - Il corpo delle risposte di errore deve spiegare il problema in modo **coerente** (sempre con la stessa struttura).
 
-#### Richieste stateless · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=27|p. 27]]
+#### Interazioni client–server stateless · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=27|p. 27]]
 
-- Ogni richiesta contiene tutto il contesto necessario all'interazione.
+- Ogni richiesta contiene tutto il contesto necessario senza dipendere da una sessione conservata dal server tra richieste successive.
 - Il server può comunque **memorizzare dati**: ordini, anagrafiche dei clienti e altro stato delle risorse. «Stateless» riguarda le richieste, non il server.
 - Un **token** può portare le informazioni di autenticazione, senza bisogno di una sessione salvata su una singola istanza dell'applicazione.
 - L'interazione stateless semplifica l'**instradamento tra repliche**: qualsiasi copia del servizio può rispondere a qualsiasi richiesta.
 - Le dipendenze da dati condivisi richiedono comunque meccanismi di ripristino.
 
-#### Lo stile architetturale REST · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=28|p. 28]]
+#### Lo stile architetturale REST · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=28|p. 28]]
 
 - **REST** (*Representational State Transfer*) è uno stile architetturale per sistemi ipermediali distribuiti (🧩 sistemi di documenti collegati tra loro da link, come il Web), molto usato per progettare web API.
 - I client interagiscono con **risorse** identificate da **URI** e si scambiano **rappresentazioni** del loro stato, ad esempio documenti JSON.
@@ -3748,20 +3749,20 @@ Il metodo con cui la lezione giustifica ogni scelta:
   3. **caching** (le risposte si possono memorizzare e riusare);
   4. **interfaccia uniforme**;
   5. **sistema a strati** (tra client e server possono esserci intermediari come proxy e gateway);
-  6. **code on demand**, facoltativo: il servizio può restituire codice da eseguire sul client.
+  6. **code on demand**, facoltativo: il servizio può restituire codice da eseguire sul client, per esempio JavaScript.
 - L'**interfaccia uniforme** comprende:
   - **messaggi autodescrittivi** (ogni messaggio contiene ciò che serve per capirlo);
   - **ipermedia**: la risposta contiene i link alle azioni disponibili (🧩 ad es. un ordine in attesa contiene il link per annullarlo).
 - **Usare HTTP e JSON non basta a rendere un'API RESTful**: bisogna rispettare i vincoli.
 
-#### Web service basati su SOAP · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=29|p. 29]]
+#### Web service basati su SOAP · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=29|p. 29]]
 
 - **SOAP** definisce un formato per scambiare messaggi in **XML**, spesso trasportati su HTTP.
 - **WSDL** descrive l'interfaccia del servizio e il suo *binding* (come si invoca concretamente).
 - Le specifiche **WS-\*** collegate trattano aspetti come la sicurezza e la consegna affidabile dei messaggi.
 - Queste tecnologie supportano l'integrazione aziendale quando i loro contratti e la loro infrastruttura sono adatti al contesto.
 
-#### Struttura di un documento WSDL · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=30|p. 30]]
+#### Struttura di un documento WSDL · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=30|p. 30]]
 
 - **Types** e **messages**: descrivono i dati scambiati.
 - **Operations**: definiscono l'interfaccia astratta (che cosa si può chiedere).
@@ -3771,14 +3772,14 @@ Il metodo con cui la lezione giustifica ogni scelta:
 ![[lez10-soa-p30-struttura-wsdl.png]]
 *Un documento WSDL commentato, dall'alto in basso: types (i tipi di dati, definiti con XML Schema); message (i messaggi, con parametri basati su quei tipi); portType (le operazioni, con i messaggi di ingresso e uscita: è la parte astratta); binding (come le operazioni si invocano: è la parte concreta); service (dove si trova il servizio).*
 
-#### Descrizioni OpenAPI · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=31|p. 31]]
+#### Descrizioni OpenAPI · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=31|p. 31]]
 
-- OpenAPI descrive di un'API HTTP: i **percorsi** (*path*), le operazioni, i parametri e le risposte.
+- **OpenAPI** è uno standard per descrivere in forma leggibile da strumenti software i contratti delle API HTTP. Specifica percorsi, operazioni, dati di richiesta e risposta e requisiti di sicurezza.
 - Gli **schemi** definiscono la struttura dei dati di richieste e risposte.
 - Una descrizione si può scrivere in **YAML** o in **JSON**.
 - Dagli strumenti OpenAPI si possono generare la documentazione, il codice dei client o lo scheletro del server.
 
-#### Un'operazione OpenAPI · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=32|p. 32]]
+#### Un'operazione OpenAPI · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=32|p. 32]]
 
 ```yaml
 openapi: 3.1.0                                   # versione del formato OpenAPI
@@ -3795,7 +3796,7 @@ paths:
           description: Order not found           # ordine inesistente
 ```
 
-#### Evoluzione del contratto di un'API · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=33|p. 33]]
+#### Evoluzione del contratto di un'API · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=33|p. 33]]
 
 - **Cambiamenti compatibili**: client e provider possono aggiornarsi ciascuno per conto suo.
   - Esempio: aggiungere un campo facoltativo nella risposta, se i client esistenti ignorano i campi che non conoscono.
@@ -3809,11 +3810,11 @@ paths:
   - una data di ritiro della vecchia versione.
 - **Contract test**: test che verificano le interazioni concordate (ad es. che un ordine inesistente dia 404). Tengono allineate la specifica, l'implementazione e le aspettative dei consumer.
 
-### Parte 3 — Intermediari e coordinamento · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=34|p. 34]]
+### Parte 3 — Intermediari e coordinamento · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=34|p. 34]]
 
 - Argomenti: routing e service discovery; gateway e integrazione aziendale; orchestrazione e coreografia.
 
-#### Responsabilità degli intermediari · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=35|p. 35]]
+#### Responsabilità degli intermediari · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=35|p. 35]]
 
 Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 
@@ -3823,7 +3824,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - **Discovery**: trova gli indirizzi (*endpoint*) dei servizi disponibili.
 - Questi compiti possono stare in componenti diversi.
 
-#### Broker forwarding · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=36|p. 36]]
+#### Broker forwarding · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=36|p. 36]]
 
 - Il client invia la richiesta al **broker**.
 - Il broker la **inoltra** al servizio e poi **rilancia** la risposta al client.
@@ -3833,7 +3834,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 ![[lez10-soa-p36-broker-forwarding.png]]
 *I quattro messaggi del broker forwarding: 1) il richiedente invia serviceRequest al broker; 2) il broker la inoltra al servizio (forwardedRequest); 3) il servizio risponde al broker (serviceReply); 4) il broker inoltra la risposta al richiedente (forwardedReply). Richiedente e servizio non si parlano mai direttamente.*
 
-#### Broker handle · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=37|p. 37]]
+#### Broker handle · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=37|p. 37]]
 
 - Il broker non inoltra la richiesta: restituisce al client un **handle**, cioè il riferimento (l'endpoint) del servizio.
 - Da quel momento il client comunica **direttamente** con il servizio.
@@ -3843,7 +3844,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 ![[lez10-soa-p37-broker-handle.png]]
 *Broker handle (detto anche «white pages», le pagine bianche: si cerca per nome): B1) il richiedente chiede il servizio al broker; B2) il broker restituisce lo serviceHandle; B3) il richiedente chiama direttamente il servizio con quell'handle; B4) il servizio risponde direttamente.*
 
-#### Service discovery · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=38|p. 38]]
+#### Service discovery · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=38|p. 38]]
 
 - Un **registry** (registro) memorizza i servizi e i loro endpoint.
 - La **discovery** cerca nel registro un'istanza o una capacità.
@@ -3853,7 +3854,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 ![[lez10-soa-p38-service-discovery.png]]
 *Service discovery in sei passi: 1) il richiedente chiede al broker quali servizi esistono (queryServices); 2) riceve la lista (serviceList); 3) sceglie un servizio; 4) riceve il suo handle; 5) lo chiama direttamente (serviceRequestWithHandle); 6) riceve la risposta (serviceReply). 🧩 A differenza del broker handle si cerca per capacità, non per nome.*
 
-#### API gateway · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=39|p. 39]]
+#### API gateway · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=39|p. 39]]
 
 - Un **API gateway** offre ai client un **unico punto d'ingresso** verso le API di alcuni servizi.
 - Può applicare:
@@ -3864,7 +3865,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - Può **aggregare le risposte** di più servizi in una sola, quando le esigenze dei client lo giustificano.
 - I servizi restano proprietari delle loro regole di business e dei loro dati: il gateway si occupa solo di accesso, routing e, se serve, aggregazione.
 
-#### Enterprise Service Bus (ESB) · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=40|p. 40]]
+#### Enterprise Service Bus (ESB) · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=40|p. 40]]
 
 - Un **ESB** fa da **mediatore** tra sistemi aziendali eterogenei.
 - Compiti tipici:
@@ -3874,7 +3875,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - Aiuta a integrare applicazioni e servizi già esistenti.
 - La SOA può usare anche altre strutture di integrazione: l'ESB è solo una delle possibili realizzazioni.
 
-#### API gateway ed ESB a confronto · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=41|p. 41]]
+#### API gateway ed ESB a confronto · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=41|p. 41]]
 
 | | API gateway | ESB |
 |---|---|---|
@@ -3886,14 +3887,14 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - **Differenza di fondo**: il gateway si concentra sull'**accesso alle API**, l'ESB sull'**integrazione tra sistemi**.
 - Possono convivere nello stesso sistema.
 
-#### I costi della mediazione · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=42|p. 42]]
+#### I costi della mediazione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=42|p. 42]]
 
 - Un intermediario condiviso crea una **dipendenza**: va pianificata la sua capacità e il suo ripristino in caso di guasto.
 - Le trasformazioni centralizzate nell'ESB semplificano i client, ma l'ESB rischia di accumulare logica di integrazione e diventare sempre più complesso.
 - Cambiare le politiche applicate dall'intermediario può avere effetti su molti client e servizi.
 - Il progetto deve bilanciare l'**interoperabilità** con **latenza**, **autonomia** dei servizi e **complessità operativa**.
 
-#### Orchestrazione · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=43|p. 43]]
+#### Orchestrazione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=43|p. 43]]
 
 - Un **coordinatore** (l'orchestratore) controlla il flusso di lavoro e chiama i servizi che partecipano.
 - Il coordinatore può essere:
@@ -3905,7 +3906,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - Svantaggio: il coordinatore deve avere una logica di ripristino e gestire esplicitamente i guasti dei partecipanti.
 - 🧩 Come un direttore d'orchestra: dice a ciascuno quando suonare.
 
-#### Coreografia · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=44|p. 44]]
+#### Coreografia · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=44|p. 44]]
 
 - Nessuno dirige: i partecipanti **reagiscono a eventi o messaggi** secondo le proprie regole.
 - Nessun componente deve comandare ogni passo.
@@ -3913,7 +3914,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - Svantaggio: diventa più difficile **seguire l'intero processo di business** e cambiare le dipendenze tra eventi.
 - 🧩 Come dei ballerini che conoscono la coreografia: ognuno si muove in risposta agli altri, senza un direttore.
 
-#### Coordinamento nello shopping online · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=45|p. 45]]
+#### Coordinamento nello shopping online · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=45|p. 45]]
 
 - L'esempio separa i **coordinatori** dai **servizi di capacità** (quelli che offrono le funzioni di base).
 - Il progetto dettagliato delle interazioni specifica quali passi richiedono risposte, callback o recupero in caso di errore.
@@ -3921,7 +3922,7 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 ![[lez10-soa-p45-coordinamento-shopping-online.png]]
 *Il sistema OnlineShoppingSystem su tre livelli. In alto le interazioni con gli utenti (Customer Interaction, Supplier Interaction). Al centro i coordinatori (Customer Coordinator, Supplier Coordinator, Billing Coordinator). In basso i servizi di capacità (Email, CreditCard, CustomerAccount, Catalog, DeliveryOrder, Inventory).*
 
-#### Scegliere il tipo di coordinamento · [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=46|p. 46]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=47|47]]
+#### Scegliere il tipo di coordinamento · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=46|p. 46]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=47|47]]
 
 - Caso FTGO: quando un ristorante **rifiuta un ordine**, l'accettazione dell'ordine deve avere un esito definito.
 - Due soluzioni:
@@ -3945,4 +3946,226 @@ Un intermediario si mette tra client e servizi e può svolgere quattro compiti:
 - Nella figura: con l'orchestrazione le decisioni del flusso di lavoro e lo stato del recupero sono gestiti dal coordinatore; con la coreografia l'avanzamento si ricostruisce seguendo gli eventi e gli stati locali dei servizi.
 - 🧩 In sintesi: con l'orchestrazione il processo si legge tutto in un punto, ma l'orchestratore è legato a tutti i servizi; con la coreografia i servizi sono più indipendenti, ma il processo è sparso tra di loro.
 
-*Approfondimenti nel wiki: [[servizi-e-soa]], [[contratti-e-api-di-servizio]], [[comunicazione-sincrona-e-asincrona]], [[intermediari-di-servizio]], [[orchestrazione-e-coreografia]], [[microservices]], [[publish-subscribe]], [[client-server]]*
+### Parte 4 — Decomposizione e deployment · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=48|p. 48]]
+
+- L'unità di deployment è ciò che si installa o si rilascia insieme. La progettazione esagonale si può usare sia nel monolite sia nei singoli servizi.
+- Capacità di business e regole di consistenza aiutano a trovare i confini.
+
+#### Una sola unità di deployment · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=49|p. 49]]
+
+- Un **monolite** impacchetta l'applicazione in una sola unità distribuibile. All'interno può avere moduli con interfacce esplicite.
+- Un bilanciatore può distribuire le richieste su più repliche dell'intera applicazione.
+- I moduli condividono il ciclo di rilascio.
+
+#### FTGO come monolite · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=50|p. 50]]
+
+- Ordini, ristoranti e consegne condividono il deployment. Gli adattatori collegano l'applicazione a pagamenti, messaggistica, email e persistenza.
+- Le integrazioni esterne attraversano già la rete, anche con un unico deployment per la logica applicativa.
+
+![[lez10-soa-p50-ftgo-monolite.png]]
+*I client di consumatore, corriere e ristorante entrano dagli adattatori web e API. La logica applicativa e i moduli sono nel confine di FTGO. Gli adattatori collegano persistenza e servizi esterni.*
+
+#### Vantaggi di un solo deployment · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=51|p. 51]]
+
+- Sviluppo ed esecuzione in locale possono richiedere meno infrastruttura, per esempio senza broker, discovery o deployment di più servizi.
+- Un rilascio può coordinare modifiche a più moduli e allo schema dei dati.
+- Le chiamate locali evitano la serializzazione per la rete e la gestione dei guasti remoti.
+- Le transazioni locali possono far rispettare regole di consistenza in un solo database.
+
+#### Monolite modulare · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=52|p. 52]]
+
+- In FTGO, Orders, Restaurants e Delivery raggruppano responsabilità coese e nascondono i propri dettagli.
+- Le interazioni seguono API pubbliche e regole di dipendenza. Gli altri moduli chiedono a Orders di modificare un ordine attraverso la sua API.
+- Ogni modulo può possedere le proprie tabelle anche su infrastruttura condivisa. Convenzioni e controlli tecnici, dove possibili, proteggono questo confine.
+- Build e deployment restano unici.
+
+#### Erosione della modularità · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=53|p. 53]]
+
+- Se crescono le dipendenze, una modifica può propagarsi fra più responsabilità.
+- Build e test lunghi ritardano il feedback e le correzioni.
+- Una funzionalità già pronta può dover attendere altre modifiche o la validazione comune.
+
+![[lez10-soa-p53-rilascio-monolite.png]]
+*I gruppi che sviluppano Orders, Restaurants e Delivery confluiscono nella stessa base di codice e nella stessa pipeline. Build, test e deployment fanno parte del rilascio condiviso.*
+
+#### Architettura esagonale o Ports and Adapters · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=54|p. 54]]
+
+- Le regole applicative stanno nel nucleo. Le porte sono interfacce esplicite per interagire con l'esterno.
+- Gli adattatori in ingresso invocano i casi d'uso attraverso le porte in ingresso.
+- Il nucleo dichiara le porte in uscita di cui ha bisogno, come `OrderRepository` o `PaymentGateway`. Gli adattatori in uscita le implementano con un database o con l'API di un fornitore.
+- Lo stesso nucleo può usare gli adattatori effettivi o sostituti per i test.
+
+#### Porte e adattatori in un servizio · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=55|p. 55]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=56|56]]
+
+![[lez10-soa-p55-porte-adattatori.png]]
+*Browser e broker entrano attraverso controller web e consumatori di messaggi. Il nucleo espone i casi d'uso e dichiara interfacce per persistenza e pubblicazione. Gli adattatori DAO e produttore di messaggi collegano database e broker.*
+
+- I controller HTTP e i consumatori traducono gli input esterni in chiamate ai casi d'uso.
+- Le interfacce `OrderRepository` ed `EventPublisher` esprimono ciò che serve al nucleo. Gli adattatori concreti usano il database o il broker.
+- Le dipendenze del codice puntano dagli adattatori verso le interfacce del nucleo. Il nucleo resta indipendente dalle implementazioni.
+
+#### Strati e architettura esagonale · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=57|p. 57]]
+
+| Approccio | Enfasi | Applicazione |
+|---|---|---|
+| A strati | Separa responsabilità e limita le dipendenze tra livelli | Può dichiarare interfacce e sostituire il database durante i test |
+| Esagonale | Rende il nucleo indipendente dalle tecnologie esterne | Usa porte e adattatori per ingressi e uscite |
+
+- Un monolite può impiegare entrambi gli approcci.
+
+#### Architettura a microservizi · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=58|p. 58]]
+
+- Lo stile scompone un'applicazione in **servizi rilasciabili indipendentemente**, ciascuno con capacità di business coese.
+- API e contratti dei messaggi espongono le capacità e nascondono l'implementazione.
+- Il deployment indipendente richiede contratti compatibili e dipendenze controllate.
+- Le dimensioni seguono i confini del dominio e le responsabilità dei team.
+
+#### FTGO come insieme di microservizi · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=59|p. 59]]
+
+![[lez10-soa-p59-ftgo-microservizi.png]]
+*I client accedono tramite il gateway ai servizi. Orders, Restaurant, Kitchen e Delivery espongono API e controllano i loro dati. Gli adattatori collegano anche sistemi esterni. Le frecce fra servizi attraversano confini di deployment e di guasto.*
+
+#### Scalare il monolite o singoli servizi · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=60|p. 60]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=61|61]]
+
+| Organizzazione | Cosa si replica | Limiti |
+|---|---|---|
+| Monolite | L'intera applicazione, dietro un bilanciatore | Il collo di bottiglia può restare nel database comune o in un servizio esterno |
+| Microservizi | Solo i servizi che ne hanno bisogno, con numeri di istanze anche diversi | La contesa sul database e le chiamate sincrone lente possono limitare il beneficio |
+
+![[lez10-soa-p60-scala-monolite.png]]
+*Il bilanciatore inoltra la richiesta a una delle tre istanze identiche, ciascuna con tutte le capacità dell'applicazione.*
+
+![[lez10-soa-p61-scala-servizi.png]]
+*La scomposizione separa le richieste di Orders, Customer e Review. Orders ha più istanze dietro un bilanciatore. Gli altri servizi possono avere un numero diverso di istanze.*
+
+#### Proprietà dei dati · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=62|p. 62]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=63|63]]
+
+- Ogni servizio controlla i propri dati. Gli altri vi accedono attraverso contratti espliciti, indipendentemente dalla collocazione fisica.
+
+| Configurazione | Vantaggio | Costo |
+|---|---|---|
+| Database dedicato | Maggiore isolamento e scelta indipendente della tecnologia | Più infrastruttura da gestire |
+| Schemi privati in un database condiviso | Minore costo operativo grazie all'infrastruttura comune | Risorse e possibili guasti condivisi. Servono permessi che proteggano gli schemi |
+
+- I modelli del dominio possono divergere. In FTGO, Orders usa articoli e prezzi, Delivery indirizzi e istruzioni di consegna.
+- La proprietà evita dipendenze dalla struttura delle tabelle di altri servizi.
+- Un riepilogo di ordine, pagamento e consegna compone più risposte. Confermare l'ordine e autorizzare il pagamento coordina invece più transazioni locali e il loro recupero, per esempio con una saga.
+
+#### Individuare i confini e le invarianti · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=64|p. 64]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=65|65]]
+
+- Una capacità riconoscibile, come gestire gli ordini, è una candidata a diventare un servizio.
+- Funzioni che cambiano sempre insieme o si chiamano continuamente potrebbero stare meglio nello stesso confine.
+- Ogni confine ha un team responsabile e contratti che permettono l'evoluzione indipendente.
+- Un'**invariante di consistenza** è una regola di business che l'operazione deve rispettare. Per esempio, un ordine si accetta solo dopo l'autorizzazione del pagamento, se la politica lo richiede.
+- Una sola transazione può semplificare gli aggiornamenti strettamente correlati. Se i dati appartengono a servizi diversi, occorre un coordinamento esplicito.
+
+#### FTGO: coordinare l'accettazione dell'ordine · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=66|p. 66]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=67|67]]
+
+![[lez10-soa-p67-saga-ftgo.png]]
+*Orders registra l'ordine in attesa, Payments autorizza il pagamento e Restaurants conferma l'accettazione. Orders accetta definitivamente solo a condizioni soddisfatte. Le frecce tratteggiate mostrano due percorsi di recupero.*
+
+1. Orders registra l'ordine come `PENDING` con un commit locale.
+2. Payments autorizza il pagamento con un altro commit.
+3. Il ristorante dà il proprio esito. Con tutte le condizioni soddisfatte, Orders passa ad `ACCEPTED`.
+4. Con esito tecnico incerto, l'ordine rimane in attesa: si verifica lo stato o si riprova in modo idempotente usando lo stesso identificativo dell'operazione.
+5. Con un rifiuto esplicito, si richiede il rilascio dell'autorizzazione e si marca l'ordine `REJECTED`. Anche le compensazioni possono richiedere nuovi tentativi.
+
+- Separare responsabilità legate dalla stessa invariante comporta questo costo di coordinamento.
+
+#### Librerie condivise · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=68|p. 68]]
+
+- Una libreria comune per logging, autenticazione o errori riduce la duplicazione, ma introduce una dipendenza.
+- Ciascun servizio dovrebbe poter scegliere quando aggiornare. Un cambio incompatibile può richiedere modifiche a più servizi.
+- Condividere una classe di dominio come `Order` può legare servizi che evolvono separatamente. Un tipo di valore stabile come `Money` può essere condiviso se il significato coincide e l'adozione delle versioni resta autonoma.
+
+#### Rilascio indipendente · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=69|p. 69]]
+
+- I team possono sviluppare e testare separatamente. Con API e messaggi compatibili, la pipeline automatizzata può pubblicare solo il servizio modificato.
+- Una funzionalità trasversale richiede accordi sui contratti e sull'ordine degli aggiornamenti.
+- L'autonomia dipende da contratti, test automatici e responsabilità operativa.
+
+![[lez10-soa-p69-rilascio-indipendente.png]]
+*Ogni team controlla codice e pipeline del proprio servizio. I tre percorsi di build, test e deployment sono distinti.*
+
+#### Costi della distribuzione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=70|p. 70]]
+
+- Le chiamate remote aggiungono latenza e possono fallire con chiamante funzionante. Il servizio remoto può essere indisponibile o può perdersi la risposta.
+- Combinare dati richiede composizione di risposte o modelli di lettura. Applicare regole trasversali richiede il coordinamento delle transazioni locali.
+- Identificativi di correlazione e tracing distribuito seguono una richiesta tra Orders, Payments e Delivery.
+- Molti deployment richiedono pipeline, monitoraggio, procedure di recupero e competenze operative.
+
+#### Valutare l'estrazione di Orders · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=71|p. 71]]
+
+- Obiettivo: gestire un picco di creazione degli ordini senza scalare tutte le altre capacità.
+- Si può estrarre Orders se può controllare i suoi dati e le dipendenze residue non causano un costo eccessivo o nuovi colli di bottiglia.
+- L'alternativa è aggiungere repliche del monolite modulare.
+- Il confronto misura tempi di risposta, richieste servite nell'unità di tempo, contesa sulle risorse, vincoli di rilascio e sforzo operativo. Il picco suggerisce un confine da valutare.
+
+### Parte 5 — Consistenza e guasti · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=72|p. 72]]
+
+- Transazioni locali e commit distribuito, compensazioni e saga, messaggistica affidabile e recupero.
+
+#### Transazioni locali ACID · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=73|p. 73]]
+
+- **Atomicità:** tutte le modifiche della transazione si completano insieme oppure vengono annullate.
+- **Consistenza:** lo stato risultante rispetta le regole di integrità definite.
+- **Isolamento:** le transazioni concorrenti rispettano le garanzie del livello di isolamento scelto.
+- **Durabilità:** le modifiche confermate sopravvivono ai guasti entro le garanzie del database.
+
+#### Two-Phase Commit (2PC): preparazione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=74|p. 74]]
+
+- Il coordinatore chiede a tutti i partecipanti di prepararsi.
+- Ciascuno registra se può confermare e comunica il voto. Un partecipante che vota sì conserva lo stato necessario a rispettare la decisione finale.
+
+![[lez10-soa-p74-2pc-preparazione.png]]
+*Nel trasferimento bancario, il coordinatore contatta i servizi di addebito e accredito. I partecipanti bloccano le risorse coinvolte e restituiscono il voto di preparazione.*
+
+#### Two-Phase Commit (2PC): decisione · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=75|p. 75]]
+
+- Se tutti votano sì, il coordinatore registra la decisione di commit e la comunica ai partecipanti. Un voto negativo porta all'annullamento.
+- Ricevuta la decisione di commit, i partecipanti confermano e rilasciano le risorse.
+- Il recupero deve preservare una decisione di commit già presa.
+
+![[lez10-soa-p75-2pc-commit.png]]
+*Il coordinatore comunica il commit ai due servizi bancari. I partecipanti aggiornano i conti, sbloccano le risorse e confermano al coordinatore.*
+
+#### Costi del 2PC · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=76|p. 76]]
+
+- I partecipanti possono trattenere blocchi e risorse mentre aspettano la decisione.
+- Un partecipante preparato può bloccarsi se non riesce a conoscere l'esito.
+- Partecipanti e infrastruttura devono supportare il protocollo. Questi vincoli possono confliggere con autonomia e disponibilità.
+
+#### Guasti parziali · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=77|p. 77]]
+
+- FTGO può creare l'ordine mentre la chiamata al pagamento o al ristorante fallisce.
+- Una risposta persa lascia incerto se l'operazione ha già prodotto il proprio effetto.
+- Possibili misure: stato in attesa, interrogazione dello stato con un identificativo stabile, tentativi idempotenti e regole per attendere, ritentare, compensare o richiedere intervento.
+
+#### Azioni compensative · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=78|p. 78]]
+
+- Una **compensazione** è una nuova azione di business che controbilancia un effetto già confermato, per esempio liberare una prenotazione o rimborsare un pagamento. Il rollback locale annulla invece modifiche ancora da confermare.
+- La compensazione può fallire e richiedere tentativi. Un'email consegnata o un pasto preparato possono avere effetti irreversibili.
+
+#### Pattern Saga · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=79|p. 79]]
+
+- Una **saga** coordina una sequenza di transazioni locali di più servizi. FTGO registra l'ordine in attesa, autorizza il pagamento e chiede l'accettazione al ristorante.
+- Se il ristorante rifiuta, FTGO annulla l'autorizzazione di pagamento e segna l'ordine come rifiutato.
+
+#### Stati intermedi e recupero durevole · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=80|p. 80]]
+
+- Le regole di business devono stabilire quali azioni siano ammesse con ordine in attesa e pagamento già autorizzato.
+- Il recupero richiede uno stato persistente del processo per distinguere passi completati, esiti incerti e compensazioni ancora da fare.
+
+#### Coordinare una saga · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=81|p. 81]]
+
+- Nell'**orchestrazione** il coordinatore registra l'avanzamento e chiede il passo successivo. Nella **coreografia** i servizi reagiscono ai messaggi e pubblicano gli esiti.
+- Entrambe richiedono contratti per successi, rifiuti e compensazioni. Un rifiuto di business e un guasto tecnico temporaneo possono richiedere recuperi diversi.
+
+#### Osservabilità e test · [[07-Service-Oriented and Microservice Architectures-final.pdf#page=82|p. 82]]
+
+- Un identificativo di correlazione collega log e tracce relativi allo stesso ordine o alla stessa saga.
+- I test di contratto verificano la compatibilità. I test di integrazione verificano gli adattatori reali.
+- I test di guasto esercitano timeout, duplicati, messaggi in ritardo e recupero.
+- Le metriche coprono lavoro in attesa e tempi di recupero oltre alle richieste riuscite.
+
+*Approfondimenti nel wiki: [[servizi-e-soa]], [[contratti-e-api-di-servizio]], [[comunicazione-sincrona-e-asincrona]], [[intermediari-di-servizio]], [[orchestrazione-e-coreografia]], [[microservices]], [[saga]], [[publish-subscribe]], [[client-server]].*

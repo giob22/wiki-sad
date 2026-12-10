@@ -89,7 +89,8 @@
 - [[mvc]] — pattern Model–View–Controller: responsabilità, quattro modelli di interazione, Observer, Strategy, Front Controller
 - [[spring-mvc]] — framework: Spring Framework (IoC), Spring MVC (DispatcherServlet), Spring Boot
 - [[sense-compute-control]] — pattern per il controllo di ambienti fisici: tre/quattro stadi, IoT, Lunar Lander, ADS
-- [[microservices]] — stile: servizi indipendenti con propri dati; rapporto con la SOA (parziale)
+- [[microservices]] — stile: confini di business, dati, scalabilità e rilascio indipendente
+- [[saga]] — transazioni locali, compensazioni, guasti parziali e recupero
 - [[uml]] — linguaggio: notazione delle viste
 - [[attribute-driven-design]] — processo ADD: driver → concetti di progetto → strutture; i sette passi (Lez. 1, 9)
 - [[autosar]] — standard: architettura aperta automotive
@@ -107,12 +108,13 @@
 - [[agile-project-management]] — 04_Agile_01_bis.pdf, pp. 1–60
 - [[agile-scrum-framework]] — 04_Agile_02.pdf, pp. 1–70 (Lezione 7: framework Scrum)
 - [[designing-a-software-architecture]] — 06-ADD-Designing a Software Architecture.pdf, pp. 1–41 (Lezione 9: ASR e ADD)
-- [[service-oriented-and-microservice-architectures]] — 07— Service-Oriented and Microservice Architectures-1 part.pdf, pp. 1–47 (Lezione 10)
+- [[service-oriented-and-microservice-architectures]] — 07-Service-Oriented and Microservice Architectures-final.pdf, pp. 1–84 (Lezione 10)
 - [[architectural-styles]] — 05_Architectural_Styles_Complete.pdf, pp. 1–157 (Lezione 8: stili architetturali)
 - [[architectural-patterns-mvc-scc]] — 3-Architectural Patterns-complete.pdf, parte nuova pp. 35–36, 39–96 (slide 38–39, 43–101)
 - Programma ufficiale del corso: [[Programma Syllabus]] (raw/)
 
 ## Esercizi
+- [[progettare-un-microservizio-picus]] — progettazione ed estrazione dal monolite (alta)
 - [[scenari-di-qualita-concreti]] — scenari di performance, modifiability e availability; da requisito a scenario (bassa)
 - [[calcolo-disponibilita]] — MTBF/MTTR, downtime, tabella dei «nove» (bassa)
 - [[analisi-impatto-modifiche]] — sei passi sulla vista dei moduli (bassa)

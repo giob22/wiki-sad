@@ -2,7 +2,7 @@
 tipo: concetto
 importanza_esame: alta
 prerequisiti: ["servizi-e-soa", "comunicazione-sincrona-e-asincrona"]
-fonti_pdf: ["07— Service-Oriented and Microservice Architectures-1 part.pdf#page=43"]
+fonti_pdf: ["07-Service-Oriented and Microservice Architectures-final.pdf#page=43"]
 termine_inglese: "orchestration and choreography"
 ---
 
@@ -10,13 +10,13 @@ termine_inglese: "orchestration and choreography"
 
 ## Definizione
 
-> 🔑 Definizione chiave — 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=43]], [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=44]]
+> 🔑 Definizione chiave — 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=43]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=44]]
 
 **Orchestrazione:** un **coordinatore** controlla il flusso di lavoro e chiama i servizi partecipanti (un servizio di orchestrazione dedicato, un componente dentro un servizio applicativo o un *workflow engine*). **Coreografia:** i partecipanti **reagiscono a eventi o messaggi** secondo le proprie regole; nessun componente emette ogni passo; il coordinamento è distribuito nei contratti dei partecipanti.
 
 ## Spiegazione
 
-> 📄 Fonte: [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=43]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=46]]
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=43]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=46]]
 
 | | Orchestrazione | Coreografia |
 |---|---|---|
@@ -29,7 +29,7 @@ termine_inglese: "orchestration and choreography"
 ## Esempi espansi
 
 ![[lez10-soa-p45-coordinamento-shopping-online.png]]
-*Coordinamento nello shopping online ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=45]]): le interazioni utente (Customer Interaction, Supplier Interaction) passano per tre **coordinatori** (Customer, Supplier, Billing) che chiamano **servizi di capacità** (Email, CreditCard, CustomerAccount, Catalog, DeliveryOrder, Inventory). L'esempio separa i coordinatori dai servizi di capacità; il progetto dettagliato dice quali passi richiedono risposte, callback o recupero.*
+*Coordinamento nello shopping online ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=45]]): le interazioni utente (Customer Interaction, Supplier Interaction) passano per tre **coordinatori** (Customer, Supplier, Billing) che chiamano **servizi di capacità** (Email, CreditCard, CustomerAccount, Catalog, DeliveryOrder, Inventory). L'esempio separa i coordinatori dai servizi di capacità; il progetto dettagliato dice quali passi richiedono risposte, callback o recupero.*
 
 **FTGO: il ristorante rifiuta l'ordine (pp. 46–47).** Situazione: ordine in attesa, pagamento già autorizzato.
 
@@ -41,7 +41,7 @@ termine_inglese: "orchestration and choreography"
 | 4 | chiede a Order service di segnare l'ordine REJECTED | Order service segna l'ordine REJECTED (da solo) |
 
 ![[lez10-soa-p47-ftgo-rifiuto-ristorante.png]]
-*Le due soluzioni a confronto ([[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=47]]): a sinistra l'orchestrator coordina il recupero; a destra i servizi reagiscono in modo indipendente all'evento sul broker.*
+*Le due soluzioni a confronto ([[07-Service-Oriented and Microservice Architectures-final.pdf#page=47]]): a sinistra l'orchestrator coordina il recupero; a destra i servizi reagiscono in modo indipendente all'evento sul broker.*
 
 > 🧩 Elaborazione mia: in orchestrazione basta guardare l'orchestrator per sapere a che punto è l'ordine (alta visibilità) ma esso è un punto da rendere resiliente; in coreografia aggiungere un nuovo reattore non richiede di toccare nessuno (basso accoppiamento) ma «dove è arrivato l'ordine?» richiede di correlare gli eventi.
 
@@ -55,8 +55,16 @@ termine_inglese: "orchestration and choreography"
 - [[intermediari-di-servizio]]: l'event broker.
 - [[microservices]], [[servizi-e-soa]].
 
+## Coordinare una saga
+
+> 📄 Fonte: [[07-Service-Oriented and Microservice Architectures-final.pdf#page=79]], [[07-Service-Oriented and Microservice Architectures-final.pdf#page=81]]
+
+La [[saga]] applica le due forme di coordinamento a una sequenza di transazioni locali. I contratti devono distinguere successo, rifiuto di business e guasto tecnico temporaneo, oltre a definire le operazioni compensative. Un rifiuto esplicito può richiedere una compensazione. Un esito tecnico incerto può richiedere prima una verifica di stato.
+
 ## Fonti
 
-- [[service-oriented-and-microservice-architectures]]; [[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=43]]–[[07— Service-Oriented and Microservice Architectures-1 part.pdf#page=47]]
+- [[service-oriented-and-microservice-architectures]]; [[07-Service-Oriented and Microservice Architectures-final.pdf#page=43]]–[[07-Service-Oriented and Microservice Architectures-final.pdf#page=47]]
 
 _Aggiornato: 2026-11-24 — ingest 07— Service-Oriented and Microservice Architectures-1 part.pdf_
+
+_Aggiornato: 2026-12-10 — integrazione delle slide definitive della Lezione 10_
